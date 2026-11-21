@@ -1,0 +1,63 @@
+/* Reiniciar estilos predeterminados */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Configuración general */
+
+html {
+  width: 100%;
+  min-height: 100%;
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+/* Contenedor de React */
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  padding: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Elementos de formulario */
+
+button,
+input {
+  font: inherit;
+}
+
+/* Tabletas */
+
+@media (max-width: 768px) {
+  #root {
+    padding: 12px;
+  }
+}
+
+/* Celulares */
+
+@media (max-width: 480px) {
+  html {
+    font-size: 15px;
+  }
+
+  #root {
+    padding: 0;
+    min-height: 100dvh;
+  }
+}

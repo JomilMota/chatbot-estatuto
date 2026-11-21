@@ -1,0 +1,320 @@
+/* Contenedor principal */
+
+.chatbot {
+  width: min(100%, 1000px);
+  height: min(90vh, 850px);
+  min-height: 500px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* Encabezado */
+
+.chatbot-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  background: #075985;
+  color: white;
+}
+
+.header-info h1 {
+  font-size: 1.4rem;
+  margin-bottom: 5px;
+}
+
+.header-info p {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+/* Botón copiar */
+
+.copy-button {
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 8px;
+  background: white;
+  color: #075985;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+.copy-button:hover:not(:disabled) {
+  background: #e0f2fe;
+}
+
+.copy-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Área de conversación */
+
+.chat-content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  background: #f8fafc;
+}
+
+.welcome-message {
+  max-width: 600px;
+  margin: auto;
+  padding: 24px;
+  text-align: center;
+  color: #475569;
+}
+
+.welcome-message h2 {
+  margin-bottom: 12px;
+  color: #075985;
+}
+
+.welcome-message p {
+  line-height: 1.7;
+}
+
+/* Preguntas y respuestas */
+
+.conversation-item {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.message {
+  max-width: 80%;
+  padding: 14px 18px;
+  border-radius: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.message-label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.message p {
+  white-space: pre-wrap;
+}
+
+.user-message {
+  align-self: flex-end;
+  background: #dbeafe;
+  color: #1e3a8a;
+  border-bottom-right-radius: 3px;
+}
+
+.bot-message {
+  align-self: flex-start;
+  background: white;
+  color: #334155;
+  border: 1px solid #e2e8f0;
+  border-bottom-left-radius: 3px;
+}
+
+.loading-message {
+  color: #64748b;
+  font-style: italic;
+}
+
+/* Preguntas sugeridas */
+
+.chatbot-footer {
+  padding: 16px 20px;
+  border-top: 1px solid #e2e8f0;
+  background: white;
+}
+
+.questions-title {
+  margin-bottom: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.questions-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.pregunta {
+  padding: 8px 12px;
+  border: 1px solid #bae6fd;
+  border-radius: 20px;
+  background: #f0f9ff;
+  color: #075985;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.pregunta:hover:not(:disabled) {
+  background: #075985;
+  color: white;
+}
+
+.pregunta.seleccionada {
+  background: #e2e8f0;
+  color: #64748b;
+  border-color: #cbd5e1;
+}
+
+.pregunta:disabled {
+  cursor: not-allowed;
+}
+
+/* Barra de consulta */
+
+.Query {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.queryBar {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  outline: none;
+  font-size: 1rem;
+}
+
+.queryBar:focus {
+  border-color: #0284c7;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+}
+
+.QueryButton {
+  width: 48px;
+  height: 46px;
+  border: none;
+  border-radius: 10px;
+  background: #075985;
+  color: white;
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.QueryButton:hover:not(:disabled) {
+  background: #0369a1;
+}
+
+.QueryButton:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+/* Mensajes de error */
+
+.error-message {
+  margin: 10px 20px 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fee2e2;
+  color: #991b1b;
+  font-size: 0.9rem;
+}
+
+/* Tabletas */
+
+@media (max-width: 768px) {
+  .chatbot {
+    width: 100%;
+    height: 95vh;
+    border-radius: 12px;
+  }
+
+  .chat-content {
+    padding: 18px;
+  }
+
+  .message {
+    max-width: 90%;
+  }
+
+  .chatbot-header {
+    padding: 16px;
+  }
+}
+
+/* Celulares */
+
+@media (max-width: 480px) {
+  .chatbot {
+    height: 100dvh;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+  }
+
+  .chatbot-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .header-info h1 {
+    font-size: 1.2rem;
+  }
+
+  .copy-button {
+    width: 100%;
+  }
+
+  .chat-content {
+    padding: 14px;
+    gap: 16px;
+  }
+
+  .message {
+    max-width: 95%;
+    padding: 12px;
+    font-size: 0.92rem;
+  }
+
+  .chatbot-footer {
+    padding: 12px;
+  }
+
+  .questions-list {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+
+  .pregunta {
+    flex-shrink: 0;
+    font-size: 0.8rem;
+  }
+
+  .queryBar {
+    padding: 12px;
+    font-size: 0.9rem;
+  }
+}
